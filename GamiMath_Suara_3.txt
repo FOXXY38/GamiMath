@@ -1,0 +1,243 @@
+Sama dengan lapan puluh.
+
+Sama dengan lapan puluh satu.
+
+Sama dengan lapan puluh dua.
+
+Sama dengan lapan puluh tiga.
+
+Sama dengan lapan puluh empat.
+
+Sama dengan lapan puluh lima.
+
+Sama dengan lapan puluh enam.
+
+Sama dengan lapan puluh tujuh.
+
+Sama dengan lapan puluh lapan.
+
+Sama dengan lapan puluh sembilan.
+
+Sama dengan sembilan puluh.
+
+Sama dengan sembilan puluh satu.
+
+Sama dengan sembilan puluh dua.
+
+Sama dengan sembilan puluh tiga.
+
+Sama dengan sembilan puluh empat.
+
+Sama dengan sembilan puluh lima.
+
+Sama dengan sembilan puluh enam.
+
+Sama dengan sembilan puluh tujuh.
+
+Sama dengan sembilan puluh lapan.
+
+Sama dengan sembilan puluh sembilan.
+
+Tambah sifar.
+
+Tambah satu.
+
+Tambah dua.
+
+Tambah tiga.
+
+Tambah empat.
+
+Tambah lima.
+
+Tambah enam.
+
+Tambah tujuh.
+
+Tambah lapan.
+
+Tambah sembilan.
+
+Tambah sepuluh.
+
+Tolak sifar.
+
+Tolak satu.
+
+Tolak dua.
+
+Tolak tiga.
+
+Tolak empat.
+
+Tolak lima.
+
+Tolak enam.
+
+Tolak tujuh.
+
+Tolak lapan.
+
+Tolak sembilan.
+
+Tolak sepuluh.
+
+Darab sifar.
+
+Darab satu.
+
+Darab dua.
+
+Darab tiga.
+
+Darab empat.
+
+Darab lima.
+
+Darab enam.
+
+Darab tujuh.
+
+Darab lapan.
+
+Darab sembilan.
+
+Darab sepuluh.
+
+Bahagi sifar.
+
+Bahagi satu.
+
+Bahagi dua.
+
+Bahagi tiga.
+
+Bahagi empat.
+
+Bahagi lima.
+
+Bahagi enam.
+
+Bahagi tujuh.
+
+Bahagi lapan.
+
+Bahagi sembilan.
+
+Bahagi sepuluh.
+
+Tulis sifar.
+
+Tulis satu.
+
+Tulis dua.
+
+Tulis tiga.
+
+Tulis empat.
+
+Tulis lima.
+
+Tulis enam.
+
+Tulis tujuh.
+
+Tulis lapan.
+
+Tulis sembilan.
+
+Bawa satu.
+
+Bawa dua.
+
+Bawa tiga.
+
+Bawa empat.
+
+Bawa lima.
+
+Bawa enam.
+
+Bawa tujuh.
+
+Bawa lapan.
+
+Bawa sembilan.
+
+Turunkan sifar.
+
+Turunkan satu.
+
+Turunkan dua.
+
+Turunkan tiga.
+
+Turunkan empat.
+
+Turunkan lima.
+
+Turunkan enam.
+
+Turunkan tujuh.
+
+Turunkan lapan.
+
+Turunkan sembilan.
+
+Tambah.
+
+Tolak.
+
+Darab.
+
+Bahagi.
+
+Sama dengan.
+
+Tulis.
+
+Bawa.
+
+Turunkan.
+
+Ambil.
+
+Kira.
+
+Sebanyak.
+
+Kali.
+
+Jadi.
+
+Dapat.
+
+Di atas.
+
+Di bawah.
+
+Tidak cukup untuk ditolak.
+
+Tidak cukup untuk dibahagi.
+
+Sekarang ada.
+
+Sekarang tambah semua baris.
+
+Apa-apa nombor darab sifar sama dengan sifar.
+
+Letak sifar dahulu.
+
+Sifar di hadapan tidak perlu ditulis.
+
+Betul!
+
+Belum tepat.
+
+Jom kita kira.
+
+Kamu naik tahap!
+
+Kamu dapat lencana baharu!
+
+Kamu dapat bintang eks pi!

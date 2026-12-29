@@ -1,0 +1,179 @@
+@import '@fontsource/baloo-2/latin-700.css';
+@import '@fontsource/baloo-2/latin-800.css';
+@import '@fontsource/andika/latin-400.css';
+@import '@fontsource/andika/latin-700.css';
+@import 'tailwindcss';
+
+@source '../views';
+@source '../js';
+
+@plugin 'daisyui' {
+    themes: false;
+}
+
+@plugin 'daisyui/theme' {
+    name: 'gamimath';
+    default: true;
+    color-scheme: light;
+    --color-base-100: #ffffff;
+    --color-base-200: #f1f8f7;
+    --color-base-300: #d3e5e3;
+    --color-base-content: #12343b;
+    --color-primary: #0b6573;
+    --color-primary-content: #ffffff;
+    --color-secondary: #ffc93c;
+    --color-secondary-content: #3d2a00;
+    --color-accent: #c23b1e;
+    --color-accent-content: #ffffff;
+    --color-neutral: #12343b;
+    --color-neutral-content: #ffffff;
+    --color-info: #1f5fae;
+    --color-info-content: #ffffff;
+    --color-success: #24713a;
+    --color-success-content: #ffffff;
+    --color-warning: #ffc93c;
+    --color-warning-content: #3d2a00;
+    --color-error: #b3261e;
+    --color-error-content: #ffffff;
+    --radius-selector: 0.75rem;
+    --radius-field: 0.75rem;
+    --radius-box: 1.25rem;
+    --size-field: 0.28rem;
+    --size-selector: 0.28rem;
+    --border: 2px;
+    --depth: 0;
+    --noise: 0;
+}
+
+/* Andika direka untuk pembaca awal: bentuk huruf dan angkanya mudah dibezakan. */
+@theme {
+    --font-sans: 'Andika', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Baloo 2', 'Andika', sans-serif;
+    --color-lagoon: #bfe9e4;
+    --color-lagoon-deep: #5cc4bd;
+    --color-sand: #ffeec4;
+    --color-sand-deep: #f0cf86;
+}
+
+/* Setiap operasi mempunyai warnanya sendiri di seluruh laman. */
+[data-op='tambah'] { --op: #24713a; --op-dark: #174d27; --op-soft: #dcf2df; }
+[data-op='tolak'] { --op: #c23b1e; --op-dark: #8a2711; --op-soft: #ffe3db; }
+[data-op='darab'] { --op: #8d2f73; --op-dark: #611d4e; --op-soft: #f7dff0; }
+[data-op='bahagi'] { --op: #1f5fae; --op-dark: #133f77; --op-soft: #dcebfb; }
+
+@layer base {
+    [hidden] { display: none !important; }
+    h1, h2, h3 { font-family: var(--font-display); font-weight: 800; line-height: 1.15; text-wrap: balance; }
+    :focus-visible { outline: 4px solid #12343b; outline-offset: 3px; }
+}
+
+@layer components {
+    /* Butang permainan: tepi bawah tebal yang "ditekan" apabila disentuh. */
+    .game-btn {
+        --face: var(--op, var(--color-primary));
+        --edge: var(--op-dark, #06414b);
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+        min-height: 3.5rem; padding: 0.5rem 1.6rem;
+        border-radius: 1.1rem; background: var(--face); color: #fff;
+        box-shadow: 0 6px 0 var(--edge);
+        font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; line-height: 1.1;
+        cursor: pointer; user-select: none; touch-action: manipulation;
+        transition: transform 80ms, box-shadow 80ms, filter 120ms;
+    }
+    .game-btn:hover { filter: brightness(1.08); }
+    .game-btn:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--edge); }
+    .game-btn:disabled { cursor: not-allowed; filter: grayscale(0.7) opacity(0.55); }
+    .game-btn.is-sun { --face: #ffc93c; --edge: #c08a00; color: #3d2a00; }
+    .game-btn.is-plain { --face: #dff3f0; --edge: #9ccbc5; color: var(--color-base-content); }
+
+    .sea {
+        background-color: var(--color-lagoon);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='90' fill='none' stroke='%23a4ddd7' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M12 28q12-12 24 0t24 0M104 72q12-12 24 0t24 0'/%3E%3C/svg%3E");
+    }
+
+    .panel { background: #fff; border-radius: 1.75rem; box-shadow: 0 8px 0 #93cfc9; }
+
+    .island { transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+    a:hover .island, a:focus-visible .island { transform: translateY(-8px) scale(1.03); }
+
+    .swim { animation: swim 3.2s ease-in-out infinite; }
+    .pop { animation: pop 380ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+    .nudge { animation: nudge 320ms ease-in-out; }
+    .star { animation: pop 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+
+    /* Gami menukar riak muka mengikut jawapan. */
+    .penyu [data-mood] { display: none; }
+    .penyu[data-now='biasa'] [data-mood='biasa'],
+    .penyu[data-now='gembira'] [data-mood='gembira'],
+    .penyu[data-now='sokong'] [data-mood='sokong'] { display: inline; }
+
+    /* Papan bentuk lazim. Saiz petak menyesuaikan diri dengan lebar bekas. */
+    .lz-frame { container-type: inline-size; }
+    .lz { --c: min(3.7rem, calc(96cqw / var(--all))); width: max-content; margin-inline: auto; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .lz-row { display: grid; grid-template-columns: calc(var(--c) * var(--lead)) repeat(var(--n), var(--c)); }
+    .lz-cell, .lz-lead { display: grid; place-items: center; height: calc(var(--c) * 1.05); font-size: calc(var(--c) * 0.72); line-height: 1; border-radius: 0.7rem; transition: opacity 200ms, background-color 200ms; }
+    .lz-row[data-row='head'] > * { height: 1.6rem; font-size: min(0.85rem, calc(var(--c) * 0.27)); color: #46666c; }
+    .lz-row[data-row='carry'] > * { height: calc(var(--c) * 0.62); font-size: calc(var(--c) * 0.42); color: var(--op-dark); }
+    .lz-row[data-row='carry'] .lz-cell:not(:empty) { width: calc(var(--c) * 0.72); margin-inline: auto; border: 2px solid var(--op); border-radius: 999px; background: #fff; }
+    .lz-row[data-row='bottom'], .lz-row.is-partial:has(+ [data-row='answer']) { border-bottom: 5px solid var(--color-base-content); padding-bottom: 0.3rem; margin-bottom: 0.4rem; }
+    .lz-row[data-row='bottom'] .lz-lead { color: var(--op); }
+    .lz-row[data-row='answer'] .lz-cell { margin: 2px; height: calc(var(--c) * 1.05 - 4px); border: 3px solid var(--op); background: var(--op-soft); cursor: pointer; }
+    .lz.is-division [data-row='answer'] .lz-cell { cursor: default; }
+    .lz.is-division [data-row='answer'] { margin-bottom: 0.25rem; }
+    .lz.is-division [data-row='top'] .lz-cell { border-top: 5px solid var(--color-base-content); border-radius: 0; }
+    .lz.is-division [data-row='top'] .lz-lead { border-right: 5px solid var(--color-base-content); border-radius: 0 0 1.2rem 0; color: var(--op); }
+    .lz.is-division .is-work:nth-child(even) { background: linear-gradient(var(--color-base-content) 0 0) right bottom / calc(var(--c) * var(--n)) 3px no-repeat; }
+    .lz-cell.is-column { background-color: #fff6da; }
+    .lz-row[data-row='answer'] .lz-cell.is-active, .lz-cell.is-active { background: #ffe59a; border: 3px solid #b27f00; animation: blink 1.1s ease-in-out infinite; }
+    .lz.is-teaching .lz-cell:not(.is-focus), .lz.is-teaching [data-row='top'] .lz-lead:not(.is-focus) { opacity: 0.45; }
+    .lz.is-teaching [data-row='head'] .lz-cell { opacity: 1; }
+    .lz .is-focus { background-color: #ffe59a; }
+    .lz .is-struck { text-decoration: line-through; text-decoration-thickness: 4px; text-decoration-color: var(--color-error); }
+    .rise { animation: rise 600ms ease-out both; }
+
+    .bubble {
+        display: grid; place-items: center; aspect-ratio: 1; width: 100%; border-radius: 999px; cursor: pointer; touch-action: manipulation;
+        border: 4px solid #fff; box-shadow: 0 0 0 3px var(--op), inset -10px -12px 0 rgb(18 52 59 / 0.07);
+        background: radial-gradient(circle at 30% 26%, #fff 0 9%, transparent 10%), var(--op-soft);
+        color: var(--op-dark); font-weight: 700; font-size: clamp(1.4rem, 5vw, 2.1rem); font-variant-numeric: tabular-nums;
+        animation: float 3s ease-in-out infinite;
+    }
+    .bubble:nth-child(2) { animation-delay: -0.8s; }
+    .bubble:nth-child(3) { animation-delay: -1.6s; }
+    .bubble:nth-child(4) { animation-delay: -2.3s; }
+    .bubble:hover { filter: brightness(0.96); }
+    .bubble.is-popped { animation: burst-bubble 260ms ease-out both; }
+
+    .toggle-sound { position: relative; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 999px; background: #fff; font-size: 1.35rem; cursor: pointer; }
+    .toggle-sound[aria-pressed='false'] { background: #d6e3e1; }
+    .toggle-sound[aria-pressed='false'] > span { filter: grayscale(1); opacity: 0.55; }
+    .toggle-sound[aria-pressed='false']::after { content: ''; position: absolute; width: 2.2rem; height: 4px; border-radius: 4px; background: var(--color-error); transform: rotate(-45deg); }
+
+    .dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
+    .dots i { width: 0.85rem; height: 0.85rem; border-radius: 999px; background: #d3e5e3; }
+    .dots i.is-done { background: var(--op); }
+    .dots i.is-now { background: #ffc93c; box-shadow: 0 0 0 3px #b27f00; }
+
+    .chest { animation: shake 1.6s ease-in-out infinite; cursor: pointer; }
+    .burst { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 40; }
+    .burst span { position: absolute; bottom: -4rem; animation: fly-up 1.9s ease-out both; }
+
+    .confetti { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 40; }
+    .confetti i { position: absolute; top: -24px; width: 12px; height: 18px; border-radius: 3px; animation: fall linear both; }
+}
+
+@keyframes swim { 50% { transform: translateY(-5px) rotate(-2deg); } }
+@keyframes pop { from { transform: scale(0.6); opacity: 0; } }
+@keyframes nudge { 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+@keyframes blink { 50% { background-color: #fff6da; } }
+@keyframes rise { from { transform: translateY(260%) scale(1.4); opacity: 0.2; } }
+@keyframes float { 50% { transform: translateY(-9px); } }
+@keyframes burst-bubble { to { transform: scale(1.35); opacity: 0; } }
+@keyframes shake { 0%, 60%, 100% { transform: rotate(0) scale(1); } 66%, 78% { transform: rotate(-7deg) scale(1.06); } 72%, 84% { transform: rotate(7deg) scale(1.06); } }
+@keyframes fly-up { 15% { opacity: 1; } to { transform: translateY(-95vh) rotate(25deg); opacity: 0; } }
+@keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { animation: none !important; transition: none !important; }
+    .confetti, .burst { display: none; }
+}

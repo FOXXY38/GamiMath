@@ -1,0 +1,267 @@
+Sifar.
+
+Satu.
+
+Dua.
+
+Tiga.
+
+Empat.
+
+Lima.
+
+Enam.
+
+Tujuh.
+
+Lapan.
+
+Sembilan.
+
+Sepuluh.
+
+Sebelas.
+
+Dua belas.
+
+Tiga belas.
+
+Empat belas.
+
+Lima belas.
+
+Enam belas.
+
+Tujuh belas.
+
+Lapan belas.
+
+Sembilan belas.
+
+Dua puluh.
+
+Dua puluh satu.
+
+Dua puluh dua.
+
+Dua puluh tiga.
+
+Dua puluh empat.
+
+Dua puluh lima.
+
+Dua puluh enam.
+
+Dua puluh tujuh.
+
+Dua puluh lapan.
+
+Dua puluh sembilan.
+
+Tiga puluh.
+
+Tiga puluh satu.
+
+Tiga puluh dua.
+
+Tiga puluh tiga.
+
+Tiga puluh empat.
+
+Tiga puluh lima.
+
+Tiga puluh enam.
+
+Tiga puluh tujuh.
+
+Tiga puluh lapan.
+
+Tiga puluh sembilan.
+
+Empat puluh.
+
+Empat puluh satu.
+
+Empat puluh dua.
+
+Empat puluh tiga.
+
+Empat puluh empat.
+
+Empat puluh lima.
+
+Empat puluh enam.
+
+Empat puluh tujuh.
+
+Empat puluh lapan.
+
+Empat puluh sembilan.
+
+Lima puluh.
+
+Lima puluh satu.
+
+Lima puluh dua.
+
+Lima puluh tiga.
+
+Lima puluh empat.
+
+Lima puluh lima.
+
+Lima puluh enam.
+
+Lima puluh tujuh.
+
+Lima puluh lapan.
+
+Lima puluh sembilan.
+
+Enam puluh.
+
+Enam puluh satu.
+
+Enam puluh dua.
+
+Enam puluh tiga.
+
+Enam puluh empat.
+
+Enam puluh lima.
+
+Enam puluh enam.
+
+Enam puluh tujuh.
+
+Enam puluh lapan.
+
+Enam puluh sembilan.
+
+Tujuh puluh.
+
+Tujuh puluh satu.
+
+Tujuh puluh dua.
+
+Tujuh puluh tiga.
+
+Tujuh puluh empat.
+
+Tujuh puluh lima.
+
+Tujuh puluh enam.
+
+Tujuh puluh tujuh.
+
+Tujuh puluh lapan.
+
+Tujuh puluh sembilan.
+
+Lapan puluh.
+
+Lapan puluh satu.
+
+Lapan puluh dua.
+
+Lapan puluh tiga.
+
+Lapan puluh empat.
+
+Lapan puluh lima.
+
+Lapan puluh enam.
+
+Lapan puluh tujuh.
+
+Lapan puluh lapan.
+
+Lapan puluh sembilan.
+
+Sembilan puluh.
+
+Sembilan puluh satu.
+
+Sembilan puluh dua.
+
+Sembilan puluh tiga.
+
+Sembilan puluh empat.
+
+Sembilan puluh lima.
+
+Sembilan puluh enam.
+
+Sembilan puluh tujuh.
+
+Sembilan puluh lapan.
+
+Sembilan puluh sembilan.
+
+Seratus.
+
+Ratus.
+
+Seribu.
+
+Ribu.
+
+Sepuluh ribu.
+
+Seratus ribu.
+
+Dua ratus.
+
+Tiga ratus.
+
+Empat ratus.
+
+Lima ratus.
+
+Enam ratus.
+
+Tujuh ratus.
+
+Lapan ratus.
+
+Sembilan ratus.
+
+Dua ribu.
+
+Tiga ribu.
+
+Empat ribu.
+
+Lima ribu.
+
+Enam ribu.
+
+Tujuh ribu.
+
+Lapan ribu.
+
+Sembilan ribu.
+
+Rumah sa.
+
+Rumah puluh.
+
+Rumah ratus.
+
+Rumah ribu.
+
+Rumah puluh ribu.
+
+Rumah ratus ribu.
+
+Sekarang darab dengan digit rumah puluh.
+
+Sekarang darab dengan digit rumah ratus.
+
+Sekarang darab dengan digit rumah ribu.
+
+Sekarang darab dengan digit rumah puluh ribu.
+
+Pinjam satu daripada rumah puluh.
+
+Pinjam satu daripada rumah ratus.
